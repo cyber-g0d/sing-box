@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="tv_grid_item_width">264dp</dimen>
+    <dimen name="tv_grid_item_height">148dp</dimen>
+    <dimen name="tv_card_corner">16dp</dimen>
+    <dimen name="tv_focus_stroke">2dp</dimen>
+    <dimen name="tv_padding_screen">32dp</dimen>
+    <dimen name="tv_padding_section">24dp</dimen>
+    <dimen name="tv_min_height_focus">100dp</dimen>
+</resources>

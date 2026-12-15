@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tv_background">#0F172A</color>
+    <color name="tv_surface">#1E293B</color>
+    <color name="tv_surface_elevated">#334155</color>
+    <color name="tv_primary">#38BDF8</color>
+    <color name="tv_on_primary">#000000</color>
+    <color name="tv_text">#F8FAFC</color>
+    <color name="tv_text_secondary">#94A3B8</color>
+    <color name="tv_success">#4ADE80</color>
+    <color name="tv_warning">#FBBF24</color>
+    <color name="tv_error">#F87171</color>
+    <color name="tv_focus_border">#38BDF8</color>
+    <color name="tv_divider">#334155</color>
+</resources>

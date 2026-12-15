@@ -1,0 +1,21 @@
+# Gradle / Android build artifacts
+.gradle/
+.kotlin/
+.idea/
+build/
+app/build/
+local.properties
+
+# APK / AAB outputs
+*.apk
+*.aab
+
+# Compiled sing-box binaries — rebuild with ../build_singbox_android.sh
+app/src/main/jniLibs/**/*.so
+
+# Misc
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/

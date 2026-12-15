@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Без системной строки заголовка: заголовок рисуется внутри Compose (TvScreen). -->
+    <style name="Theme.SingBoxTv" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0F172A</item>
+    </style>
+</resources>

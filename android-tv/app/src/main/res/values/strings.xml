@@ -1,0 +1,62 @@
+<resources>
+    <string name="app_name">SingBox TV</string>
+    <string name="app_description">Динамическая маршрутизация через WARP для Android TV (без root)</string>
+
+    <!-- Экран состояния -->
+    <string name="screen_status">Статус</string>
+    <string name="status_stopped">Остановлено</string>
+    <string name="status_running">Работает</string>
+    <string name="status_starting">Запуск…</string>
+    <string name="status_stopping">Остановка…</string>
+    <string name="status_error">Ошибка</string>
+    <string name="status_preparing">Подготовка VPN…</string>
+    <string name="btn_start">Включить</string>
+    <string name="btn_stop">Выключить</string>
+    <string name="btn_apply">Применить</string>
+    <string name="btn_refresh">Обновить список</string>
+    <string name="btn_register_warp">Зарегистрировать WARP ключ</string>
+    <string name="btn_open_settings">Настройки</string>
+    <string name="btn_logs">Логи</string>
+    <string name="btn_restart_vpn">Перезапустить VPN</string>
+    <string name="summary_direct_mode">Список пуст — соединение прямое</string>
+    <string name="summary_warp_mode">В списке %1$d адрес(ов) — трафик через WARP</string>
+    <string name="warp_key_registered">WARP ключ зарегистрирован</string>
+    <string name="warp_key_not_registered">WARP ключ не зарегистрирован</string>
+    <string name="vpn_permission_required">Необходимо разрешение VPN</string>
+    <string name="vpn_permission_dialog">Для работы SingBox TV необходимо создать локальный VPN-интерфейс (без root). Нажмите «Разрешить» в системном диалоге.</string>
+
+    <!-- Экран настроек -->
+    <string name="screen_settings">Настройки</string>
+    <string name="pref_group_routing">Маршрутизация</string>
+    <string name="pref_list_url">Ссылка на список адресов</string>
+    <string name="pref_list_url_hint">https://пример.ру/list.txt</string>
+    <string name="pref_list_url_summary">Текстовый список: по одному домену или CIDR/IP на строку. Если список пуст — соединение прямое, иначе весь трафик через WARP.</string>
+    <string name="pref_update_interval">Интервал обновления списка (мин)</string>
+    <string name="pref_update_interval_summary">Как часто перезагружать список из интернета. Минимум 15 минут.</string>
+    <string name="pref_mode_direct">Прямое соединение (список пуст)</string>
+    <string name="pref_mode_warp">Через WARP (список не пуст)</string>
+    <string name="pref_group_warp">WARP (Cloudflare)</string>
+    <string name="pref_warp_status">Статус ключа WARP</string>
+    <string name="pref_warp_license">Лицензия WARP</string>
+
+    <!-- Экран логов -->
+    <string name="screen_logs">Логи sing-box</string>
+    <string name="btn_auto_refresh_on">Автообновление: ВКЛ</string>
+    <string name="btn_auto_refresh_off">Автообновление: ВЫКЛ</string>
+    <string name="btn_refresh_now">Обновить сейчас</string>
+    <string name="logs_empty">Логи пусты</string>
+
+    <!-- Сообщения -->
+    <string name="msg_list_downloaded">Список обновлён: %1$d адрес(ов)</string>
+    <string name="msg_list_empty">Список пуст — маршрутизация прямая</string>
+    <string name="msg_list_error">Ошибка загрузки списка: %1$s</string>
+    <string name="msg_warp_registered">WARP ключ зарегистрирован успешно</string>
+    <string name="msg_warp_register_error">Ошибка регистрации WARP: %1$s</string>
+    <string name="msg_service_started">Служба запущена</string>
+    <string name="msg_service_stopped">Служба остановлена</string>
+    <string name="msg_error_start">Ошибка запуска: %1$s</string>
+    <string name="msg_config_invalid">Некорректная конфигурация sing-box</string>
+    <string name="msg_binary_missing">Бинарник sing-box не найден в ресурсах</string>
+    <string name="msg_settings_saved">Настройки сохранены</string>
+    <string name="msg_vpn_restarting">VPN перезапускается…</string>
+</resources>

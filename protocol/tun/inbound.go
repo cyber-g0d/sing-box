@@ -7,6 +7,7 @@ import (
 	"os"
 	"slices"
 	"strconv"
+	"syscall"
 	"strings"
 	"sync"
 	"time"
@@ -257,6 +258,30 @@ func NewInbound(ctx context.Context, router adapter.Router, logger log.ContextLo
 		platformInterface:    platformInterface,
 		usePlatformInterface: usePlatformInterface,
 		platformOptions:      common.PtrValueOrDefault(options.Platform),
+	}
+	// SingBoxTV (Android TV, no root): Android VpnService создаёт TUN и передаёт
+	// его fd дочернему процессу sing-box через окружение SINGBOX_TUN_FD.
+	// В этом случае sing-tun оборачивает готовый fd (Options.FileDescriptor),
+	// а маршруты не настраивает — ими управляет VpnService.Builder.
+	if fdStr := os.Getenv("SINGBOX_TUN_FD"); fdStr != "" {
+		if fd, fdErr := strconv.Atoi(fdStr); fdErr == nil && fd > 0 {
+			// NB: нельзя оборачивать fd в os.NewFile даже временно — его
+			// финализатор GC закроет fd 3 из-под sing-tun (проверено на
+			// устройстве: TUN переставал читаться после стартового всплеска).
+			var stat syscall.Stat_t
+			if statErr := syscall.Fstat(fd, &stat); statErr == nil {
+				logger.Info("using external TUN fd ", fd, " from SINGBOX_TUN_FD")
+			} else {
+				logger.Warn("SINGBOX_TUN_FD=", fd, " is not a valid fd: ", statErr)
+			}
+			inbound.tunOptions.FileDescriptor = fd
+			inbound.tunOptions.AutoRoute = false
+			inbound.tunOptions.StrictRoute = false
+			inbound.tunOptions.EXP_ExternalConfiguration = true
+			inbound.usePlatformInterface = false
+		} else {
+			logger.Warn("ignoring invalid SINGBOX_TUN_FD: ", fdStr)
+		}
 	}
 	for _, routeAddressSet := range options.RouteAddressSet {
 		ruleSet, loaded := router.RuleSet(routeAddressSet)
